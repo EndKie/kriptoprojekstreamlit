@@ -15,7 +15,8 @@ from sbox_catalog import load_catalog, parse_uploaded_sbox
 from sbox_metrics import ddt, evaluate_sbox, sac_matrix
 
 ROOT = Path(__file__).resolve().parent
-MANDRILL = ROOT / "data" / "mandrill.png"
+MANDRILL = next((p for p in (ROOT / "data" / "mandrill.png", ROOT / "mandrill.png") if p.exists()),
+                ROOT / "data" / "mandrill.png")
 MAX_PIXELS = 4_000_000
 DEMO_KEY, DEMO_IV = b"MandrillSBoxKey!", b"MandrillSBox-IV!"
 ACCENT, AMBER, GREY = "#0F5C5C", "#8A4307", "#90A2B2"
